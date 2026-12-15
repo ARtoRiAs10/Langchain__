@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langchain-practice"
+version = "1.0.0"
+description = "LangChain lessons (basic to advanced) + basic QA project + production RAG service"
+requires-python = ">=3.11"
+dependencies = ["langchain-core>=0.3", "scikit-learn>=1.4", "fastapi>=0.115", "uvicorn[standard]>=0.30", "pydantic>=2.7"]
+
+[tool.ruff]
+line-length = 120
+[tool.ruff.lint.per-file-ignores]
+# Lesson files are deliberately numbered (01_prompts.py ...) and run as scripts, not imported packages.
+"lessons/*.py" = ["N999"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

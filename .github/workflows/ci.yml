@@ -1,0 +1,18 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -e . -r requirements-dev.txt
+      - run: ruff check .
+      - run: python -m pytest -q --cov=lessons --cov=projects --cov-report=term
+      - run: PYTHONPATH=. python -m projects.production_rag.eval
+      - run: python benchmarks/bench.py
+      - run: docker build -f projects/production_rag/Dockerfile -t langchain-rag:test .
